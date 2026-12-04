@@ -1,0 +1,28 @@
+{
+  "name": "Managed IT services pricing ranges",
+  "region": "United States",
+  "currency": "USD",
+  "period": "monthly",
+  "last_reviewed": "2026-12",
+  "license": "CC-BY-4.0",
+  "notes": "Planning ranges, not quotes. Rounded and set wide on purpose.",
+  "per_user": {
+    "basic": { "low": 75, "high": 125 },
+    "standard": { "low": 125, "high": 200 },
+    "premium": { "low": 200, "high": 325 },
+    "co_managed": { "low": 75, "high": 150 }
+  },
+  "per_device": {
+    "workstation": { "low": 40, "high": 100 },
+    "server": { "low": 150, "high": 400 },
+    "site_network": { "low": 75, "high": 150 }
+  },
+  "hourly_break_fix": { "low": 125, "high": 300 },
+  "uplifts_assumed": {
+    "compliance_pct": { "low": 10, "high": 25, "assumption": true },
+    "after_hours_24x7_pct": { "low": 10, "high": 20, "assumption": true }
+  },
+  "onboarding_assumed": {
+    "months_of_fee": { "low": 0.5, "high": 1.0, "assumption": true }
+  }
+}

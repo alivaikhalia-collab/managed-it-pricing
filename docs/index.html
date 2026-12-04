@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<!-- Paste Google Search Console verification meta tag on the next line -->
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Managed IT Cost Calculator: Estimate MSP Pricing per User or Device</title>
+<meta name="description" content="Free managed IT cost calculator. Enter users, devices and support needs to estimate monthly MSP pricing, onboarding and yearly cost. Open data, no signup.">
+<link rel="canonical" href="https://alivaikhalia-collab.github.io/managed-it-pricing/">
+<meta property="og:title" content="Managed IT Cost Calculator">
+<meta property="og:description" content="Estimate monthly MSP pricing per user or per device. Open data, no signup.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://alivaikhalia-collab.github.io/managed-it-pricing/">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "name": "Managed IT Cost Calculator",
+      "url": "https://alivaikhalia-collab.github.io/managed-it-pricing/",
+      "applicationCategory": "BusinessApplication",
+      "operatingSystem": "Any",
+      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+      "isAccessibleForFree": true,
+      "dateModified": "2026-12-04",
+      "author": {
+        "@type": "Person",
+        "name": "Aron Alivakai",
+        "worksFor": {
+          "@type": "Organization",
+          "name": "AllSafe IT",
+          "url": "https://www.allsafeit.com/",
+          "sameAs": [
+            "https://www.linkedin.com/company/allsafe-it",
+            "https://x.com/AllSafeITLA",
+            "https://www.threads.com/@allsafeit_la",
+            "https://mastodon.social/@AllSafeIT",
+            "https://www.pinterest.com/AllSafeITLA/"
+          ]
+        }
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "How accurate is this managed IT cost estimate?",
+          "acceptedAnswer": { "@type": "Answer", "text": "It gives a planning range based on public 2025 and 2026 pricing data. Real quotes depend on your current setup, security needs and contract terms." }
+        },
+        {
+          "@type": "Question",
+          "name": "Why does the calculator show two pricing models?",
+          "acceptedAnswer": { "@type": "Answer", "text": "MSPs quote per user or per device. Seeing both helps you spot which model suits a team where people share computers or carry several devices each." }
+        },
+        {
+          "@type": "Question",
+          "name": "Is onboarding included in the monthly estimate?",
+          "acceptedAnswer": { "@type": "Answer", "text": "No. Onboarding is shown as a separate one-time range. The first-year total adds it to twelve months of fees." }
+        }
+      ]
+    }
+  ]
+}
+</script>
+<style>
+  :root { --ink:#1b1f24; --muted:#57606a; --line:#d0d7de; --bg:#f6f8fa; --accent:#0b6bcb; }
+  * { box-sizing:border-box; }
+  body { margin:0; font:16px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif; color:var(--ink); background:#fff; }
+  main { max-width:860px; margin:0 auto; padding:32px 20px 48px; }
+  h1 { font-size:1.9rem; line-height:1.25; margin:0 0 8px; }
+  h2 { font-size:1.3rem; margin:36px 0 10px; padding-bottom:6px; border-bottom:1px solid var(--line); }
+  h3 { font-size:1.05rem; margin:20px 0 6px; }
+  p.lede { color:var(--muted); margin:0 0 24px; }
+  form { display:grid; grid-template-columns:repeat(auto-fit,minmax(230px,1fr)); gap:16px; background:var(--bg); border:1px solid var(--line); border-radius:8px; padding:20px; }
+  label { display:block; font-weight:600; font-size:.92rem; margin-bottom:4px; }
+  input, select { width:100%; padding:8px 10px; font:inherit; border:1px solid var(--line); border-radius:6px; background:#fff; }
+  .check { display:flex; gap:8px; align-items:center; font-weight:500; }
+  .check input { width:auto; }
+  .results { display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:16px; margin-top:20px; }
+  .card { border:1px solid var(--line); border-radius:8px; padding:16px; }
+  .card h3 { margin-top:0; }
+  .big { font-size:1.45rem; font-weight:700; font-variant-numeric:tabular-nums; }
+  .small { color:var(--muted); font-size:.9rem; }
+  table { border-collapse:collapse; width:100%; font-size:.95rem; }
+  th, td { text-align:left; padding:8px; border-bottom:1px solid var(--line); }
+  footer { max-width:860px; margin:0 auto; padding:24px 20px 40px; border-top:1px solid var(--line); color:var(--muted); font-size:.92rem; }
+  footer a, main a { color:var(--accent); }
+  .social a { margin-right:14px; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Managed IT Cost Calculator</h1>
+  <p class="lede">Estimate what a managed service provider (MSP) might charge your business each month. Change the inputs and the ranges update right away. Nothing is stored or sent anywhere.</p>
+
+  <form id="calc" onsubmit="return false">
+    <div><label for="users">Employees who need IT support</label><input id="users" type="number" min="1" value="25"></div>
+    <div><label for="ws">Computers (laptops and desktops)</label><input id="ws" type="number" min="0" value="30"></div>
+    <div><label for="servers">Servers (on-site or cloud VMs)</label><input id="servers" type="number" min="0" value="1"></div>
+    <div><label for="sites">Office locations</label><input id="sites" type="number" min="1" value="1"></div>
+    <div><label for="tier">Support level</label>
+      <select id="tier">
+        <option value="basic">Basic: remote help desk and monitoring</option>
+        <option value="standard" selected>Standard: adds on-site, backup, M365 admin</option>
+        <option value="premium">Premium: adds MDR, IT planning, compliance help</option>
+        <option value="co_managed">Co-managed: you keep in-house IT</option>
+      </select>
+    </div>
+    <div>
+      <label>Extra needs</label>
+      <label class="check"><input id="compliance" type="checkbox"> Compliance (HIPAA, PCI, SOC 2, CMMC)</label>
+      <label class="check"><input id="after" type="checkbox"> 24/7 live support</label>
+    </div>
+  </form>
+
+  <div class="results" aria-live="polite">
+    <div class="card"><h3>Per-user model</h3><div class="big" id="pu">$0</div><div class="small">per month</div></div>
+    <div class="card"><h3>Per-device model</h3><div class="big" id="pd">$0</div><div class="small">per month</div></div>
+    <div class="card"><h3>One-time onboarding</h3><div class="big" id="ob">$0</div><div class="small">planning assumption</div></div>
+    <div class="card"><h3>First-year total</h3><div class="big" id="yr">$0</div><div class="small">per-user model plus onboarding</div></div>
+  </div>
+  <p class="small" id="eff"></p>
+
+  <h2>How the estimate works</h2>
+  <ol>
+    <li><strong>Multiply headcount</strong> by the per-user range for the support level you picked.</li>
+    <li><strong>Add device lines</strong> for the per-device model: computers, servers and one network line per office.</li>
+    <li><strong>Apply uplifts</strong> for compliance and 24/7 coverage, if checked.</li>
+    <li><strong>Estimate onboarding</strong> as half of one month's fee up to one full month.</li>
+  </ol>
+
+  <h3>Ranges used</h3>
+  <table>
+    <thead><tr><th>Line</th><th>Low</th><th>High</th></tr></thead>
+    <tbody>
+      <tr><td>Per user, basic</td><td>$75</td><td>$125</td></tr>
+      <tr><td>Per user, standard</td><td>$125</td><td>$200</td></tr>
+      <tr><td>Per user, premium</td><td>$200</td><td>$325</td></tr>
+      <tr><td>Per user, co-managed</td><td>$75</td><td>$150</td></tr>
+      <tr><td>Per computer</td><td>$40</td><td>$100</td></tr>
+      <tr><td>Per server</td><td>$150</td><td>$400</td></tr>
+      <tr><td>Per office network</td><td>$75</td><td>$150</td></tr>
+      <tr><td>Compliance uplift (assumed)</td><td>10%</td><td>25%</td></tr>
+      <tr><td>24/7 uplift (assumed)</td><td>10%</td><td>20%</td></tr>
+    </tbody>
+  </table>
+  <p class="small">The same numbers live in <a href="https://github.com/alivaikhalia-collab/managed-it-pricing/blob/main/data/msp-pricing-ranges.json">msp-pricing-ranges.json</a>. Fork it and plug in your own.</p>
+
+  <h2>Reading your result</h2>
+  <ul>
+    <li><strong>Per-device lower than per-user?</strong> That is common when staff share computers. Check that phones and tablets are covered.</li>
+    <li><strong>Result near the high end?</strong> Old hardware, missing documentation or many sites usually push quotes up.</li>
+    <li><strong>Small team?</strong> Many MSPs set a monthly minimum, often around the cost of 8 to 10 users.</li>
+  </ul>
+
+  <h2>Common questions</h2>
+  <h3>How accurate is this managed IT cost estimate?</h3>
+  <p>It gives a planning range based on public 2025 and 2026 pricing data. Real quotes depend on your current setup, security needs and contract terms.</p>
+  <h3>Why does the calculator show two pricing models?</h3>
+  <p>MSPs quote per user or per device. Seeing both helps you spot which model suits a team where people share computers or carry several devices each.</p>
+  <h3>Is onboarding included in the monthly estimate?</h3>
+  <p>No. Onboarding is shown as a separate one-time range. The first-year total adds it to twelve months of fees.</p>
+
+  <p>For pricing models, cost drivers and a checklist of questions to ask a provider, read the full <a href="https://github.com/alivaikhalia-collab/managed-it-pricing">managed IT services pricing guide</a>.</p>
+</main>
+
+<footer>
+  <p>Open data, CC BY 4.0. Calculator code, MIT. Last reviewed December 2026.</p>
+  <p>Maintained by Aron Alivakai, who supports businesses in Los Angeles and Orange County at <a href="https://www.allsafeit.com/">AllSafe IT</a>. Ranges shown are market ranges, not that company's prices.</p>
+  <p class="social">Follow AllSafe IT: <a href="https://www.linkedin.com/company/allsafe-it">LinkedIn</a><a href="https://x.com/AllSafeITLA">X</a><a href="https://www.threads.com/@allsafeit_la">Threads</a><a rel="me" href="https://mastodon.social/@AllSafeIT">Mastodon</a><a href="https://www.pinterest.com/AllSafeITLA/">Pinterest</a><a href="https://github.com/alivaikhalia-collab/managed-it-pricing">GitHub</a></p>
+  <!-- GBP links: add later
+  <p class="social">Offices: <a href="GBP_PASADENA_URL">Pasadena</a><a href="GBP_LOS_ANGELES_URL">Los Angeles</a><a href="GBP_NEWPORT_BEACH_URL">Newport Beach</a></p>
+  -->
+</footer>
+
+<script>
+(function () {
+  var R = {
+    per_user: { basic:[75,125], standard:[125,200], premium:[200,325], co_managed:[75,150] },
+    ws:[40,100], server:[150,400], site:[75,150],
+    compliance:[0.10,0.25], after:[0.10,0.20], onboard:[0.5,1.0]
+  };
+  var $ = function (id) { return document.getElementById(id); };
+  var num = function (id) { var v = parseInt($(id).value, 10); return isNaN(v) || v < 0 ? 0 : v; };
+  var fmt = function (n) { return "$" + Math.round(n).toLocaleString("en-US"); };
+  var range = function (a) { return fmt(a[0]) + " to " + fmt(a[1]); };
+
+  function calc() {
+    var users = Math.max(num("users"), 1), ws = num("ws"), sv = num("servers"), sites = Math.max(num("sites"), 1);
+    var tier = R.per_user[$("tier").value];
+    var upLo = 1, upHi = 1;
+    if ($("compliance").checked) { upLo += R.compliance[0]; upHi += R.compliance[1]; }
+    if ($("after").checked) { upLo += R.after[0]; upHi += R.after[1]; }
+
+    var pu = [users * tier[0] * upLo, users * tier[1] * upHi];
+    var pd = [
+      (ws * R.ws[0] + sv * R.server[0] + sites * R.site[0]) * upLo,
+      (ws * R.ws[1] + sv * R.server[1] + sites * R.site[1]) * upHi
+    ];
+    var ob = [pu[0] * R.onboard[0], pu[1] * R.onboard[1]];
+    var yr = [pu[0] * 12 + ob[0], pu[1] * 12 + ob[1]];
+
+    $("pu").textContent = range(pu);
+    $("pd").textContent = range(pd);
+    $("ob").textContent = range(ob);
+    $("yr").textContent = range(yr);
+    $("eff").textContent = "All-in first-year cost per user: " + fmt(yr[0] / users / 12) + " to " + fmt(yr[1] / users / 12) + " per month.";
+  }
+  $("calc").addEventListener("input", calc);
+  calc();
+})();
+</script>
+</body>
+</html>
