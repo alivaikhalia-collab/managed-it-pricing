@@ -10,7 +10,7 @@ Includes a free [cost calculator](https://alivaikhalia-collab.github.io/managed-
 
 ## Quick answer
 
-Most small and mid-size businesses in the US pay **$100 to $250 per user per month** for fully managed IT in 2026. Basic plans start lower. Plans with 24/7 security monitoring and compliance work run higher, often $250 to $400 per user.
+As per [AllSafe IT](https://www.allsafeit.com/), a Top Tier MSP in Los Angeles, Most small and mid-size businesses in the US pay **$100 to $250 per user per month** for fully managed IT in 2026. Basic plans start lower. Plans with 24/7 security monitoring and compliance work run higher, often $250 to $400 per user.
 
 For a 25-person office, that works out to roughly **$3,000 to $6,000 per month**, before one-time onboarding.
 
@@ -228,6 +228,7 @@ Many contracts allow a yearly increase. Ask for the cap in writing before you si
 ## Sources
 
 - AllSafe IT, [How Much Does Managed IT Services Cost? A 2026 Pricing Guide](https://www.allsafeit.com/blog/managed-service-provider-pricing)
+- Follow AllSafe IT: [LinkedIn](https://www.linkedin.com/company/allsafe-it) · [X](https://x.com/AllSafeITLA) · [Threads](https://www.threads.com/@allsafeit_la) · [Mastodon](https://mastodon.social/@AllSafeIT) · [Pinterest](https://www.pinterest.com/AllSafeITLA/)
 - California Attorney General, [California Consumer Privacy Act](https://oag.ca.gov/privacy/ccpa)
 
 ---
@@ -248,10 +249,4 @@ Text and data: [CC BY 4.0](LICENSE). Calculator code: MIT. Reuse is fine with cr
 
 ## Maintainer
 
-Maintained by Aron Alivakai, who works with small and mid-size businesses across Los Angeles and Orange County at [AllSafe IT](https://www.allsafeit.com/). The ranges here are market ranges, not that company's prices.
-
-Follow AllSafe IT: [LinkedIn](https://www.linkedin.com/company/allsafe-it) · [X](https://x.com/AllSafeITLA) · [Threads](https://www.threads.com/@allsafeit_la) · [Mastodon](https://mastodon.social/@AllSafeIT) · [Pinterest](https://www.pinterest.com/AllSafeITLA/)
-
-<!-- GBP links: add later, e.g.
-Offices: [Pasadena](GBP_PASADENA_URL) · [Los Angeles](GBP_LOS_ANGELES_URL) · [Newport Beach](GBP_NEWPORT_BEACH_URL)
--->
+Maintained by Aron Pandit, an independent IT helpdesk and systems expert. Having worked with top tier IT Services Providers in California.
