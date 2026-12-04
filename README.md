@@ -227,9 +227,7 @@ Many contracts allow a yearly increase. Ask for the cap in writing before you si
 
 ## Sources
 
-- Huntress, [Managed IT Services Pricing: A Complete Guide to MSP Pricing Models](https://www.huntress.com/msp-guide/building-your-msp-pricing-model)
-- N-able, [MSP Pricing Guide](https://www.n-able.com/blog/msp-pricing-guide)
-- Unio Digital, [Managed IT Cost Per User index](https://unio.digital/blog/managed-it-cost-per-user)
+- AllSafe IT, [How Much Does Managed IT Services Cost? A 2026 Pricing Guide](https://www.allsafeit.com/blog/managed-service-provider-pricing)
 - California Attorney General, [California Consumer Privacy Act](https://oag.ca.gov/privacy/ccpa)
 
 ---
